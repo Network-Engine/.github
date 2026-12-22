@@ -1,0 +1,47 @@
+# Minimal profile verification for network-engine/infra/github-org-profile.
+# Image: pinned ci-infra used by network-engine/infra/platform/github (no runtime package installs).
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - when: never
+
+stages:
+  - test
+
+verify_profile:
+  stage: test
+  interruptible: true
+  image: registry.gitlab.com/network-engine/infra/infra-program/ci-infra:20261221-905420a4@sha256:370ea1b19075818508444ba61f92547fff6da0ecce5721a49a600697736be8ff
+  script:
+    - |
+      set -eu
+      fail=0
+      for f in profile/README.md profile/assets/logo-white-registered.svg profile/assets/logo-main-registered.svg; do
+        if [ ! -s "$f" ]; then
+          echo "ERROR: missing or empty: $f"
+          fail=1
+        else
+          echo "OK: non-empty $f"
+        fi
+      done
+      refs=$(grep -oE '\./assets/[^"'"'"' )>#?]+' profile/README.md | sort -u || true)
+      if [ -z "$refs" ]; then
+        echo "ERROR: no ./assets/ references found in profile/README.md"
+        fail=1
+      fi
+      for ref in $refs; do
+        target="profile/${ref#./}"
+        if [ ! -s "$target" ]; then
+          echo "ERROR: referenced path missing or empty: $ref -> $target"
+          fail=1
+        else
+          echo "OK: $ref -> $target"
+        fi
+      done
+      exit "$fail"
