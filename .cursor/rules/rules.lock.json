@@ -1,0 +1,17 @@
+{
+  "baseline_version": "2.1",
+  "synced": "2026-12-13",
+  "files": {
+    "ne-baseline.mdc": "55db3763a2b7054a627ced113f291cd8ccec294a1e0a1fd54929173e5634f964",
+    "harness-cost.mdc": "db056f3952bcec965878d75ed14f9ba6ffb0a2f5a847a628ae5f83e91058b9db",
+    "qc-convergence.mdc": "d7b92efffae90adc92f15ce6a0e7b8e66339325d7e8e98a2e759b91ab9fe1c88",
+    "ne-gitlab-ci.mdc": "1040a83e95faf37d3e23b93c145f8a3bc385466f17c32824f240a88224fc02f3",
+    "no-manual-cto-merges.mdc": "da6f2117a975cc21af3ab7b7b31fd89ed7133f5b536783b140892fd6d62db941",
+    "mr-workflow.mdc": "04a08c2ff118954dd2b6e8ad649b43356d36bbe5fd633e212b3224b53250974b",
+    "handbook-source-dispatch.mdc": "157db6a30ee0395e688e47dfb79113ff9a810443ee3e581fac342f9734f08834",
+    "qc-dispatch.mdc": "20efe0c902f4cfccf84c7ef1d904a2f7329f3530139f9cb5e79328464b5f02cd",
+    "deploy-proof.mdc": "3b56415912c70ec8a90c528022a884366f61ea701aa1a50bcf2e0e0bbcc8fd16",
+    "fix-round-punch-list.mdc": "4d87021ed355f7536c397d19372d328b38cc243f34f83cf2eef913cedf43fc19"
+  },
+  "skills": {}
+}
