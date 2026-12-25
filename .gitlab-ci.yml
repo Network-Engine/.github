@@ -1,5 +1,5 @@
 # Minimal profile verification for network-engine/infra/github-org-profile.
-# Image: pinned ci-infra used by network-engine/infra/platform/github (no runtime package installs).
+# Image: $NE_CI_INFRA_IMAGE (no runtime package installs).
 
 workflow:
   auto_cancel:
@@ -17,7 +17,7 @@ stages:
 verify_profile:
   stage: test
   interruptible: true
-  image: registry.gitlab.com/network-engine/infra/infra-program/ci-infra:20261221-905420a4@sha256:370ea1b19075818508444ba61f92547fff6da0ecce5721a49a600697736be8ff
+  image: "$NE_CI_INFRA_IMAGE"
   script:
     - |
       set -eu
